@@ -1,0 +1,50 @@
+dataset:
+  root: path/to/I-GSQA  # Path to the dataset
+  split_file: null  # Optional split JSON path; null keeps the legacy seed-based path
+  gaussian_folder: GS  # name of the 3D Gaussian folder 
+  image_folder: images/images_official_camera  # name of the image folder
+  score_file: scores.csv  # name of the score file
+  lower_better: false
+  rating_scale: [1, 5]
+
+  num_images: 6 # Number of images per sample to use for training
+  crop_size: [512, 384]
+
+  batch_size: 1
+  num_workers: 4
+  prefetch_factor: 2
+
+  iqa_folder: results/per_view/dists
+
+  voxel_size: 0.001
+  global_num_points: 4096
+  num_key_points: 4
+  num_neighbors: 1024
+
+training:
+  seed: null  # Optional fixed seed; null preserves the legacy time-based seed
+  gpu: true  # Use GPU
+  mixed_precision: false  # Use mixed precision training
+  
+  max_iterations: 5700  # Maximum number of iterations
+
+  disable_logging: false  # Disable logging, note that enabling logging will slow down the training
+  enable_interface: false # Enable interface for tensorboard
+
+  eval_interval: 57  # Interval for evaluating the model
+
+  image_model_path: checkpoints/checkpoint.pth
+
+  save_directory: outputs
+  experiment_name: full
+
+  mos_loss: MSE  # Loss function for MOS prediction
+  feature_distillation: true  # Use feature distillation
+
+  optimizer:
+    lr: !!float 3e-5  # Learning rate
+    weight_decay: !!float 1e-5  # Weight decay for the optimizer
+  
+  lr_scheduler: # Learning rate scheduler
+    max_iterations: 5100  # Number of iterations for the learning rate scheduler
+    eta_min: 0   # Minimum learning rate

@@ -1,0 +1,18 @@
+# Install torch and torchvision versions that match the CUDA toolkit first.
+torch
+torchvision
+
+numpy
+Pillow
+PyYAML
+einops
+fpsample
+open3d
+plyfile
+pyiqa
+tensorboard
+tqdm
+
+# MinkowskiEngine is also required. Install it separately against the same
+# PyTorch/CUDA toolchain; its supported installation method is platform-specific.
+
