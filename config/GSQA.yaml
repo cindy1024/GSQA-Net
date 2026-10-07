@@ -1,5 +1,5 @@
 dataset:
-  root: /hy-tmp/datasets/GSQA  # Path to the dataset
+  root: path/to/GSQA  # Path to the dataset
   split_file: null  # Optional split JSON path; null keeps the legacy seed-based path
   gaussian_folder: camera&GS  # name of the 3D Gaussian folder 
   image_folder: images/images_official_camera  # name of the image folder
